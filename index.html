@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TabiForge | Iconic Split-Toe Tabi Shoes</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background: #FFF; color: #000; line-height: 1.6; }
+    h1, h2, h3 { font-family: 'Playfair Display', serif; }
+    .hero { height: 100vh; position: relative; background: url('https://images.unsplash.com/photo-1558618047-3c8c76ca7e88?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80') center/cover no-repeat; display: flex; align-items: center; justify-content: center; text-align: center; color: #FFF; }
+    .hero-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.4); }
+    .hero-content { z-index: 1; max-width: 800px; padding: 0 20px; }
+    .hero h1 { font-size: clamp(3rem, 6vw, 5rem); margin-bottom: 1rem; }
+    .hero p { font-size: 1.25rem; margin-bottom: 2rem; opacity: 0.95; }
+    .cta { background: #000; color: #FFF; padding: 1rem 2.5rem; font-size: 1.1rem; font-weight: 600; border: none; border-radius: 0; cursor: pointer; transition: all 0.3s ease; letter-spacing: 0.05em; }
+    .cta:hover { background: #333; transform: translateY(-2px); }
+    .filters { padding: 2rem; background: #F5F5F5; display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap; }
+    .filter-btn { padding: 0.5rem 1rem; border: 1px solid #DDD; background: #FFF; cursor: pointer; transition: all 0.3s; }
+    .filter-btn.active { background: #000; color: #FFF; }
+    .collection { padding: 4rem 2rem; max-width: 1400px; margin: 0 auto; }
+    .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 3rem; }
+    .product-card { background: #FFF; border-radius: 10px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1); transition: transform 0.3s; }
+    .product-card:hover { transform: translateY(-10px); }
+    .product-image { position: relative; height: 300px; background: #F0F0F0; cursor: pointer; }
+    .product-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+    .product-image:hover img { transform: scale(1.05); }
+    .product-info { padding: 1.5rem; }
+    .product-name { font-size: 1.3rem; font-weight: 600; margin-bottom: 0.5rem; }
+    .price { font-size: 1.5rem; font-weight: 700; color: #000; margin-bottom: 1rem; }
+    .variants { display: flex; gap: 0.5rem; margin-bottom: 1rem; }
+    .swatch { width: 30px; height: 30px; border-radius: 50%; border: 2px solid #DDD; cursor: pointer; transition: all 0.3s; }
+    .swatch.active { border-color: #000; transform: scale(1.2); }
+    .size-select { width: 100%; padding: 0.5rem; border: 1px solid #DDD; margin-bottom: 1rem; }
+    .stock-badge { background: #FF6B35; color: #FFF; padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; display: inline-block; margin-bottom: 1rem; }
+    .add-cart { width: 100%; background: #000; color: #FFF; padding: 1rem; border: none; font-size: 1rem; font-weight: 600; cursor: pointer; transition: all 0.3s; }
+    .add-cart:hover { background: #333; }
+    .reviews { padding: 4rem 2rem; background: #F5F5F5; text-align: center; }
+    .carousel { display: flex; gap: 2rem; overflow-x: auto; padding: 1rem 0; scroll-snap-type: x mandatory; }
+    .review { flex: 0 0 300px; background: #FFF; padding: 1.5rem; border-radius: 10px; scroll-snap-align: start; }
+    .stars { color: #FFD700; font-size: 1.2rem; margin-bottom: 0.5rem; }
+    .trust { margin-top: 2rem; font-size: 1.1rem; opacity: 0.8; }
+    .modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); display: none; align-items: center; justify-content: center; z-index: 1000; }
+    .modal-content { background: #FFF; padding: 2rem; border-radius: 10px; max-width: 400px; text-align: center; }
+    .close { position: absolute; top: 10px; right: 20px; font-size: 2rem; cursor: pointer; }
+    @media (max-width: 768px) { .filters { flex-direction: column; align-items: center; } .product-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1>TabiForge Collection</h1>
+      <p>Split-toe icons reimagined. Crafted for the unbound stride.</p>
+      <button class="cta" onclick="scrollToCollection()">Explore Drops</button>
+    </div>
+  </section>
+
+  <!-- Filters -->
+  <section class="filters">
+    <button class="filter-btn active" onclick="filterProducts('all')">All</button>
+    <button class="filter-btn" onclick="filterProducts('black')">Black</button>
+    <button class="filter-btn" onclick="filterProducts('nude')">Nude</button>
+    <button class="filter-btn" onclick="filterProducts('white')">White</button>
+    <button class="filter-btn" onclick="filterProducts('gold')">Gold</button>
+  </section>
+
+  <!-- Collection Grid -->
+  <section class="collection" id="collection">
+    <div class="product-grid" id="grid">
+      <!-- Product 1: Classic Black -->
+      <div class="product-card" data-color="black">
+        <div class="product-image" onclick="openQuickView(1)">
+          <img src="https://images.unsplash.com/photo-1605348532760-6753d2c43329?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Classic Black Tabi">
+        </div>
+        <div class="product-info">
+          <h3 class="product-name">Classic Black Tabi</h3>
+          <div class="price">$89</div>
+          <div class="variants">
+            <div class="swatch active" style="background: #000;" onclick="selectSwatch(this)"></div>
+          </div>
+          <select class="size-select">
+            <option>US 7</option>
+            <option>US 8</option>
+            <option>US 9</option>
+            <option>US 10</option>
+          </select>
+          <div class="stock-badge">Low Stock: 23 Pairs</div>
+          <button class="add-cart" onclick="addToCart(89)">Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- Product 2: Nude Suede -->
+      <div class="product-card" data-color="nude">
+        <div class="product-image" onclick="openQuickView(2)">
+          <img src="https://images.unsplash.com/photo-1562341581-5c7e5c3a5e5c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Nude Suede Tabi">
+        </div>
+        <div class="product-info">
+          <h3 class="product-name">Nude Suede Tabi</h3>
+          <div class="price">$109</div>
+          <div class="variants">
+            <div class="swatch active" style="background: #D2B48C;" onclick="selectSwatch(this)"></div>
+          </div>
+          <select class="size-select">
+            <option>US 7</option>
+            <option>US 8</option>
+            <option>US 9</option>
+            <option>US 10</option>
+          </select>
+          <div class="stock-badge">Hot Drop: 18 Left</div>
+          <button class="add-cart" onclick="addToCart(109)">Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- Product 3: White Canvas -->
+      <div class="product-card" data-color="white">
+        <div class="product-image" onclick="openQuickView(3)">
+          <img src="https://images.unsplash.com/photo-1605348474035-1c0d5e4d3f4a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="White Canvas Tabi">
+        </div>
+        <div class="product-info">
+          <h3 class="product-name">White Canvas Tabi</h3>
+          <div class="price">$99</div>
+          <div class="variants">
+            <div class="swatch active" style="background: #FFF; border: 2px solid #DDD;" onclick="selectSwatch(this)"></div>
+          </div>
+          <select class="size-select">
+            <option>US 7</option>
+            <option>US 8</option>
+            <option>US 9</option>
+            <option>US 10</option>
+          </select>
+          <div class="stock-badge">Low Stock: 31 Pairs</div>
+          <button class="add-cart" onclick="addToCart(99)">Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- Product 4: Gold Metallic -->
+      <div class="product-card" data-color="gold">
+        <div class="product-image" onclick="openQuickView(4)">
+          <img src="https://images.unsplash.com/photo-1600583183977-5e2f6a3b3a3e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Gold Metallic Tabi">
+        </div>
+        <div class="product-info">
+          <h3 class="product-name">Gold Metallic Tabi</h3>
+          <div class="price">$129</div>
+          <div class="variants">
+            <div class="swatch active" style="background: #FFD700;" onclick="selectSwatch(this)"></div>
+          </div>
+          <select class="size-select">
+            <option>US 7</option>
+            <option>US 8</option>
+            <option>US 9</option>
+            <option>US 10</option>
+          </select>
+          <div class="stock-badge">Limited: 12 Left</div>
+          <button class="add-cart" onclick="addToCart(129)">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section class="reviews">
+    <h2>Strides of the Elite</h2>
+    <div class="carousel" id="carousel">
+      <div class="review">
+        <div class="stars">★★★★★</div>
+        <p>"Split-toe game changed—feels like walking on legacy."</p>
+        <cite>- @SteeloStrider</cite>
+      </div>
+      <div class="review">
+        <div class="stars">★★★★★</div>
+        <p>"Nude suede? Aura maxed. Worth the drop."</p>
+        <cite>- @FashionForge</cite>
+      </div>
+      <div class="review">
+        <div class="stars">★★★★★</div>
+        <p>"Gold metallic slays the streets. 10K+ pairs sold vibe."</p>
+        <cite>- @TabiTitan</cite>
+      </div>
+      <div class="review">
+        <div class="stars">★★★★★</div>
+        <p>"Clean, comfy, iconic. Empire feet unlocked."</p>
+        <cite>- @VanguardVibe</cite>
+      </div>
+    </div>
+    <div class="trust">10K+ Pairs Sold • 4.9/5 Average Rating</div>
+  </section>
+
+  <!-- Modals -->
+  <div class="modal" id="quick-view">
+    <span class="close" onclick="closeQuickView()">&times;</span>
+    <div class="modal-content">
+      <h3 id="qv-name">Product Quick View</h3>
+      <img id="qv-img" src="" alt="Quick View" style="width: 100%; margin-bottom: 1rem;">
+      <div id="qv-price" class="price"></div>
+      <button class="add-cart" onclick="addToCartFromQV()">Add to Cart</button>
+    </div>
+  </div>
+  <div class="modal" id="cart-modal">
+    <span class="close" onclick="closeCart()">&times;</span>
+    <div class="modal-content">
+      <h3>Added to Cart!</h3>
+      <p id="cart-item"></p>
+      <button class="cta" onclick="checkout()">Checkout Securely</button>
+    </div>
+  </div>
+
+  <script>
+    let cartTotal = 0;
+
+    // Scroll
+    function scrollToCollection() { document.getElementById('collection').scrollIntoView({ behavior: 'smooth' }); }
+
+    // Filter
+    function filterProducts(color) {
+      document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+      const cards = document.querySelectorAll('.product-card');
+      cards.forEach(card => {
+        if (color === 'all' || card.dataset.color === color) card.style.display = 'block';
+        else card.style.display = 'none';
+      });
+    }
+
+    // Swatch
+    function selectSwatch(swatch) {
+      swatch.parentElement.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
+      swatch.classList.add('active');
+    }
+
+    // Quick View
+    function openQuickView(id) {
+      const products = [
+        { name: 'Classic Black Tabi', img: 'https://images.unsplash.com/photo-1605348532760-6753d2c43329?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', price: '$89' },
+        { name: 'Nude Suede Tabi', img: 'https://images.unsplash.com/photo-1562341581-5c7e5c3a5e5c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', price: '$109' },
+        { name: 'White Canvas Tabi', img: 'https://images.unsplash.com/photo-1605348474035-1c0d5e4d3f4a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', price: '$99' },
+        { name: 'Gold Metallic Tabi', img: 'https://images.unsplash.com/photo-1600583183977-5e2f6a3b3a3e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', price: '$129' }
+      ];
+      const prod = products[id - 1];
+      document.getElementById('qv-name').textContent = prod.name;
+      document.getElementById('qv-img').src = prod.img;
+      document.getElementById('qv-price').textContent = prod.price;
+      document.getElementById('quick-view').style.display = 'flex';
+    }
+    function closeQuickView() { document.getElementById('quick-view').style.display = 'none'; }
+
+    // Cart
+    function addToCart(price) {
+      cartTotal += price;
+      document.getElementById('cart-item').textContent = `Tabi Shoes x1 — $${price} (Total: $${cartTotal})`;
+      document.getElementById('cart-modal').style.display = 'flex';
+      confettiBurst();
+    }
+    function addToCartFromQV() { 
+      const price = document.getElementById('qv-price').textContent.replace('$', '');
+      addToCart(parseInt(price)); 
+    }
+    function closeCart() { document.getElementById('cart-modal').style.display = 'none'; }
+    function checkout() { alert('Redirecting to secure Stripe checkout—Empire stride incoming!'); closeCart(); }
+
+    // Confetti
+    function confettiBurst() {
+      // Simple JS confetti (expand with canvas if needed)
+      for (let i = 0; i < 50; i++) {
+        setTimeout(() => {
+          const confetti = document.createElement('div');
+          confetti.style.position = 'fixed'; confetti.style.left = Math.random() * 100 + 'vw'; confetti.style.top = '-10px';
+          confetti.style.width = '10px'; confetti.style.height = '10px'; confetti.style.background = '#FFD700'; confetti.style.borderRadius = '50%';
+          confetti.style.pointerEvents = 'none'; confetti.style.zIndex = '999'; confetti.style.animation = 'fall 2s linear forwards';
+          document.body.appendChild(confetti);
+          setTimeout(() => confetti.remove(), 2000);
+        }, i * 20);
+      }
+    }
+
+    // Add CSS for fall animation
+    const style = document.createElement('style');
+    style.textContent = '@keyframes fall { to { transform: translateY(100vh) rotate(360deg); opacity: 0; } }';
+    document.head.appendChild(style);
+
+    // Auto-carousel
+    setInterval(() => {
+      const carousel = document.getElementById('carousel');
+      carousel.scrollBy({ left: 320, behavior: 'smooth' });
+    }, 4000);
+  </script>
+</body>
+</html>
